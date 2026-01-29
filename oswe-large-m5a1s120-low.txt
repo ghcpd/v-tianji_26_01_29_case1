@@ -1,0 +1,46 @@
+User: Prompt
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md with descriptions of existing issues.
+
+Review these issues and decide which ones should be labeled as:
+- Good First Issue
+- Help Wanted
+
+Use the following guidelines:
+
+- Good First Issue: intentionally scoped for new contributors, low risk, clear requirements, and minimal project context required.
+- Help Wanted: maintainers explicitly intend to invite help from the community. These issues may vary in complexity and often require discussion or familiarity with the codebase.
+
+For each issue, explain your decision from a maintainer’s perspective, focusing on collaboration intent, scope, risk, and required project context.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/ISSUES.md)
+
+## ✅ Issue Labeling Summary
+
+| # | Title | 🏷️ Labels | 💡 Maintainer Rationale (scope, risk, context, collaboration intent) |
+|---|-------|-----------|-----------------------------------------------------------------------|
+| 1 | Invite Member button does nothing | **Good First Issue** | 🔧 Well-scoped UI behavior: wire button to open an invite modal and handle basic email input. Low risk, minimal domain knowledge needed; great onboarding task. |
+| 2 | Search functionality not implemented | **Help Wanted** | 🌐 Cross-cutting feature across tasks/projects requiring data flow decisions and UX patterns. Needs discussion on search scope, debouncing, and result surfaces; higher complexity. |
+| 3 | Inconsistent optimistic update patterns across stores | **Help Wanted** | 🔁 State management consistency across multiple stores with rollback semantics. Requires understanding existing optimistic logic and error handling; moderate risk of regressions. |
+| 4 | Mock API returns direct references instead of clones | **Good First Issue** | 🧪 Small, isolated fix to align cloning behavior. Low risk, clear expected outcome, and good intro to API utilities. |
+| 5 | Unused `showProject` prop in TaskCard | **Good First Issue** | 🧩 Simple refactor/implementation decision: either render project info or remove prop. Localized change with clear acceptance criteria. |
+| 6 | Dropdown menu doesn't close when clicking outside | **Good First Issue** | 🖱️ Straightforward bug fix using existing `useOnClickOutside` hook. Low risk UI behavior, great first contribution. |
+| 7 | Theme setting saved but not applied | **Help Wanted** | 🎨 Requires app-wide theming strategy (CSS variables/context) and syncing with persisted settings. Broader impact; coordination recommended. |
+| 8 | Activity metadata type is too loose | **Help Wanted** | 🧷 Type design task needing knowledge of activity types and payloads. Requires defining discriminated unions and touching shared types; moderate scope. |
+| 9 | Form validation functions exist but are not used | **Help Wanted** | ✅ Integrating validation into `TaskModal` and project creation involves UX flows, error states, and possibly tests. Slightly higher risk than a first issue; needs context. |
+|10 | Missing JSDoc for utility functions | **Good First Issue** | 📝 Documentation-only change, clear scope, zero runtime risk. Ideal for new contributors to learn the utilities. |
+|11 | Notification system is not connected to any events | **Help Wanted** | 🔔 Requires identifying event triggers (task completion/assignments), wiring store actions, and UX for notifications. Needs familiarity with store patterns. |
+|12 | Duplicate data fetching across pages | **Help Wanted** | 📦 Architectural refactor (context/provider or shared loader). Coordination needed to avoid regressions and duplicated requests; not ideal for first-timers. |
+|13 | `simulateError` function defined but never used | **Good First Issue** | 🧯 Small enhancement to wire error simulation into mock APIs for testing error paths. Low risk; a tidy starter task. |
+|14 | Dead code - unused utility functions | **Good First Issue** | 🧹 Simple audit: remove or add usages/tests. Localized, low risk, clear outcome. |
+|15 | CommentList and ActivityFeed components not integrated | **Help Wanted** | 🧭 Integration task needing product/UX decisions (where to surface, data plumbing). Requires broader context of pages and state. |
+
+---
+
+### 🌟 Notes for Contributors
+- **Good First Issue** items are intentionally scoped and low-risk—perfect for getting familiar with the codebase.
+- **Help Wanted** items welcome community input but may need discussion in the issue thread to align on approach and avoid rework.
+- For Help Wanted issues, please propose a brief plan or ask clarifying questions in the issue before implementing.
+
+Happy contributing!
