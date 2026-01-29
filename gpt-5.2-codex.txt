@@ -1,0 +1,64 @@
+User: Prompt
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md with descriptions of existing issues.
+
+Review these issues and decide which ones should be labeled as:
+- Good First Issue
+- Help Wanted
+
+Use the following guidelines:
+
+- Good First Issue: intentionally scoped for new contributors, low risk, clear requirements, and minimal project context required.
+- Help Wanted: maintainers explicitly intend to invite help from the community. These issues may vary in complexity and often require discussion or familiarity with the codebase.
+
+For each issue, explain your decision from a maintainer’s perspective, focusing on collaboration intent, scope, risk, and required project context.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/ISSUES.md)
+
+Issue triage recommendations:
+
+1) Issue #1 – Good First Issue  
+Small, well-scoped UI behavior with a single page target and clear expected outcome (open modal). Low risk and minimal context.
+
+2) Issue #2 – Help Wanted  
+Cross-cutting search across tasks/projects needs data flow decisions and broader context. Likely requires discussion.
+
+3) Issue #3 – Help Wanted  
+Touches multiple stores and error/rollback behavior. Higher risk, broader understanding needed.
+
+4) Issue #4 – Good First Issue  
+Clear inconsistency with a straightforward fix in API layer. Low risk, limited scope.
+
+5) Issue #5 – Good First Issue  
+Small decision and localized change in one component. Low risk and clear.
+
+6) Issue #6 – Good First Issue  
+Well-defined UI behavior and hook already exists. Minimal context needed.
+
+7) Issue #7 – Help Wanted  
+Theme application impacts app-wide styling and settings flow. Needs broader context and coordination.
+
+8) Issue #8 – Help Wanted  
+Type system change requires understanding activity variants and usage sites. Needs discussion.
+
+9) Issue #9 – Help Wanted  
+Integrating validation touches multiple forms and UX behavior. More context required.
+
+10) Issue #10 – Good First Issue  
+Documentation-only improvement across utilities. Low risk and clear.
+
+11) Issue #11 – Help Wanted  
+Requires deciding event triggers and integrating with task flows. Broader context.
+
+12) Issue #12 – Help Wanted  
+Architectural change (centralized data loading). Needs design discussion.
+
+13) Issue #13 – Good First Issue  
+Small, well-scoped change to improve error simulation usage. Low risk.
+
+14) Issue #14 – Good First Issue  
+Dead code cleanup is localized, low risk, and easy to validate.
+
+15) Issue #15 – Help Wanted  
+Integration into pages requires UX decisions and broader app context.
