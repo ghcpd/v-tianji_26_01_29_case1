@@ -1,0 +1,39 @@
+User: Prompt
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md with descriptions of existing issues.
+
+Review these issues and decide which ones should be labeled as:
+- Good First Issue
+- Help Wanted
+
+Use the following guidelines:
+
+- Good First Issue: intentionally scoped for new contributors, low risk, clear requirements, and minimal project context required.
+- Help Wanted: maintainers explicitly intend to invite help from the community. These issues may vary in complexity and often require discussion or familiarity with the codebase.
+
+For each issue, explain your decision from a maintainer’s perspective, focusing on collaboration intent, scope, risk, and required project context.
+
+GitHub Copilot: I’m going to read ISSUES.md and then classify each listed issue as **Good First Issue** and/or **Help Wanted**, with short maintainer-focused reasoning (scope, risk, required context, and collaboration intent).
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/ISSUES.md)
+
+I reviewed the issues in ISSUES.md and here are the labels I’d apply (I generally tag **Good First Issue** items as **Help Wanted** too, since we explicitly welcome community PRs for them).
+
+- Issue #1 — **Help Wanted**: Requires deciding UX (modal design, validation, email flow) and wiring into whatever member-invite backend/mock pattern we want; not hard, but needs more project context than a newcomer-friendly starter.
+- Issue #2 — **Help Wanted**: Cross-cutting behavior (global search across tasks + projects, routing/state integration, result UX). Higher coordination risk and likely needs discussion on scope/perf expectations.
+- Issue #3 — **Help Wanted**: Store/architecture work with real correctness risk (rollback semantics, consistency guarantees). Needs good understanding of existing store patterns and failure modes.
+- Issue #4 — **Good First Issue** (+ **Help Wanted**): Small, low-risk consistency fix (deep clone vs references) with clear success criteria and minimal UI context. Touches projectApi.ts / taskApi.ts.
+- Issue #5 — **Good First Issue** (+ **Help Wanted**): Clearly scoped cleanup (remove unused prop) or a small enhancement (use it); low risk and localized to index.tsx. I’d steer first-timers toward “remove prop + update call sites”.
+- Issue #6 — **Good First Issue** (+ **Help Wanted**): Classic, contained UI behavior fix; low risk, easy to verify, and the hook already exists. Localized to index.tsx and index.ts.
+- Issue #7 — **Help Wanted**: Needs product/tech decisions (how theme is applied: CSS variables vs class on root, system theme handling, persistence). Moderate surface area and regression risk.
+- Issue #8 — **Help Wanted**: Type-system/design work that benefits from maintainer guidance (define activity kinds, metadata unions, migration plan). Requires deeper domain knowledge in index.ts.
+- Issue #9 — **Help Wanted**: Behavior change across multiple forms (validation UX, error display, blocking submit). Clear goal, but higher UX coordination risk and needs knowledge of existing form patterns in index.tsx and Projects.tsx.
+- Issue #10 — **Good First Issue** (+ **Help Wanted**): Safe documentation-only improvement with minimal context required; great onboarding PR. Touches helpers.ts, dateUtils.ts, stringUtils.ts.
+- Issue #11 — **Help Wanted**: Requires defining notification “events”, UX, and where to hook into workflows; easy to bikeshed and needs maintainer alignment. Touches notificationStore.ts / taskStore.ts.
+- Issue #12 — **Help Wanted**: Architectural refactor (centralized loading/caching strategy) spanning multiple pages; higher regression risk and needs agreement on approach. Touches Dashboard.tsx, ProjectDetail.tsx, TeamMembers.tsx.
+- Issue #13 — **Good First Issue** (+ **Help Wanted**): Small, well-defined improvement to make error paths exercisable (thread `simulateError` through mock APIs behind a flag/config). Low risk and localized to apiUtils.ts.
+- Issue #14 — **Good First Issue** (+ **Help Wanted**): Straightforward cleanup if done carefully (verify unused via search, remove exports, fix any barrel re-exports). Low product risk, moderate diligence required. Touches stringUtils.ts, helpers.ts.
+- Issue #15 — **Help Wanted**: Integration work needs UX decisions (where it belongs, what data to show, empty/loading states) and broader page context. Touches index.tsx, index.tsx, Dashboard.tsx.
+
+If you want, I can turn the **Good First Issue** set into contributor-ready tickets by adding acceptance criteria + “where to start” notes for each.
