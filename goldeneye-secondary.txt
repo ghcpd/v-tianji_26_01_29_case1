@@ -1,0 +1,95 @@
+User: Prompt
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md with descriptions of existing issues.
+
+Review these issues and decide which ones should be labeled as:
+- Good First Issue
+- Help Wanted
+
+Use the following guidelines:
+
+- Good First Issue: intentionally scoped for new contributors, low risk, clear requirements, and minimal project context required.
+- Help Wanted: maintainers explicitly intend to invite help from the community. These issues may vary in complexity and often require discussion or familiarity with the codebase.
+
+For each issue, explain your decision from a maintainer’s perspective, focusing on collaboration intent, scope, risk, and required project context.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/store/taskStore.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/store/projectStore.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/store/userStore.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/api/taskApi.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/api/projectApi.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/pages/Settings.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/utils/validation.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/components/TaskModal/index.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/pages/Projects.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/components/Dropdown/index.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/hooks/index.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/components/TaskCard/index.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/types/index.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/api/apiUtils.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/utils/helpers.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/utils/stringUtils.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/utils/dateUtils.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/store/notificationStore.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/components/CommentList/index.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/components/ActivityFeed/index.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/pages/Dashboard.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/pages/TeamMembers.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/components/Layout/Header.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/pages/ProjectDetail.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/src/api/mockData.ts)
+
+## ✅ Issue Labeling Summary
+
+| # | Label(s) | 🎯 Maintainer Rationale (scope, risk, context, collaboration intent) |
+|---|----------|---------------------------------------------------------------------|
+| 1. Invite Member button does nothing | **Good First Issue** | Low-risk UI enhancement in TeamMembers.tsx: add a modal + email field and wire to mock flow (e.g., `projectApi.addMember` or a stub). Minimal app context; clear acceptance criteria. Encourages a quick PR and discussion on invite UX copy. |
+| 2. Search functionality not implemented | **Help Wanted** | Cross-cutting behavior in Header.tsx across tasks/projects; needs UX decisions (result listing vs navigation), debouncing, and possibly store selectors. Requires familiarity with stores and routing. Best handled via community discussion before implementation. |
+| 3. Inconsistent optimistic update patterns across stores | **Help Wanted** | Touches `taskStore`, `projectStore`, `userStore`; needs consistent optimistic/rollback semantics and error surfacing. Risk of state drift and race conditions. Requires deeper state-management context and test strategy alignment. |
+| 4. Mock API returns direct references instead of clones | **Good First Issue** | Simple, contained fix in projectApi.ts to align with `taskApi` (`cloneData`). Low risk, clear scope, great starter to learn data flow. |
+| 5. Unused `showProject` prop in `TaskCard` | **Good First Issue** | Tiny refactor in index.tsx: either render project label (requires lightweight lookup) or remove prop. Low risk; crisp acceptance criteria. |
+| 6. Dropdown menu doesn't close on outside click | **Good First Issue** | Straightforward hook integration (`useOnClickOutside` from index.ts) into index.tsx. No architectural risk; excellent first PR. |
+| 7. Theme setting saved but not applied | **Help Wanted** | Requires wiring `Settings` (Settings.tsx) to a global theming mechanism (CSS vars, `data-theme`, system detection via `useMediaQuery`). Medium complexity; touches global styles and persistence. Needs brief design consensus. |
+| 8. Activity metadata type is too loose | **Good First Issue** | TypeScript typing improvement in index.ts (discriminated unions per `Activity.type`, e.g., `metadata: {from,to}` for status change). Updates to `mockActivities` and `ActivityFeed` are small and safe. Low risk, clear scope. |
+| 9. Form validation functions exist but are not used | **Good First Issue** | Integrate `validateTaskForm`/`validateProjectForm` into `TaskModal` and `Projects` form. Requires showing inline errors but is localized and low risk. Good starter for form handling patterns. |
+| 10. Missing JSDoc docs for utilities | **Good First Issue** | Documentation-only change in helpers.ts, dateUtils.ts, stringUtils.ts. Zero runtime risk; improves DX. Ideal for new contributors. |
+| 11. Notification system not connected to events | **Help Wanted** | Needs event strategy across `taskStore` (e.g., completed/assigned) and possibly `projectStore`. Involves deduping, timing, and UX. Cross-cutting with moderate risk; warrants design discussion. |
+| 12. Duplicate data fetching across pages | **Help Wanted** | Architectural improvement across `Dashboard`, `ProjectDetail`, `TeamMembers` (and potentially `Settings`). Requires shared provider or store-based lazy loading; risk of regressions if mishandled. Needs a proposal first. |
+| 13. `simulateError` defined but unused | **Good First Issue** | Small enhancement to optionally invoke `simulateError` in API funcs to exercise error paths. Low risk if guarded by a flag; improves testability. Scoped and beginner-friendly. |
+| 14. Dead code – unused utility functions | **Good First Issue** | Simple tree-shake/cleanup (or add usage) for `slugify`, `highlightText`, `chunk`, `uniqueBy`. Safe, localized changes. Great for a first pass with lint/search. |
+| 15. CommentList & ActivityFeed not integrated | **Help Wanted** | Integration choice (Dashboard vs Task detail vs Project detail) affects UX and navigation. Requires aligning data fetching and possibly creating a task detail view. Medium complexity and design-dependent. Collaboration encouraged. |
+
+---
+
+### 💡 Notes for Contributors
+- **Good First Issue** items are intentionally low-risk, with clear scope and minimal project context required.
+- **Help Wanted** items invite broader community input; please consider opening a short proposal/outline before coding to align on UX/API choices.
+
+Happy contributing! 🎉
