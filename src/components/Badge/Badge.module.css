@@ -1,0 +1,41 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.small {
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+.medium {
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.default {
+  background-color: var(--background);
+  color: var(--text-secondary);
+}
+
+.success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.info {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
