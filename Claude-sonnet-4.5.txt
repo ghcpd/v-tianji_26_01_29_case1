@@ -1,0 +1,103 @@
+User: Prompt
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md with descriptions of existing issues.
+
+Review these issues and decide which ones should be labeled as:
+- Good First Issue
+- Help Wanted
+
+Use the following guidelines:
+
+- Good First Issue: intentionally scoped for new contributors, low risk, clear requirements, and minimal project context required.
+- Help Wanted: maintainers explicitly intend to invite help from the community. These issues may vary in complexity and often require discussion or familiarity with the codebase.
+
+For each issue, explain your decision from a maintainer’s perspective, focusing on collaboration intent, scope, risk, and required project context.
+
+GitHub Copilot: I'll review the ISSUES.md file and evaluate each issue for appropriate labeling. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_01_29_case1/ISSUES.md)
+
+Now I'll analyze each issue and provide my recommendations for labeling:
+
+## Issue Analysis and Labeling Recommendations
+
+### **Good First Issue** 🟢
+
+**Issue #1: Invite Member button does nothing**
+- **Label:** Good First Issue
+- **Reasoning:** Clear, isolated UI task with well-defined scope. New contributors can add a button click handler and create a simple modal without deep understanding of the architecture. Low risk since it's adding new functionality rather than modifying existing behavior. The file location is clearly specified.
+
+**Issue #6: Dropdown menu doesn't close when clicking outside**
+- **Label:** Good First Issue
+- **Reasoning:** Perfect for beginners—the solution is explicitly mentioned (use existing `useOnClickOutside` hook), scope is limited to one component, and the pattern is common in React. Low risk since it's an enhancement to existing functionality with a clear implementation path.
+
+**Issue #10: Missing JSDoc documentation for utility functions**
+- **Label:** Good First Issue
+- **Reasoning:** Non-code-breaking documentation task that helps contributors familiarize themselves with the codebase. No risk of breaking functionality, clear scope, and good practice for understanding the project. Multiple functions allow for incremental contributions.
+
+**Issue #13: simulateError function defined but never used**
+- **Label:** Good First Issue
+- **Reasoning:** Straightforward task to integrate an existing utility function into API methods. Clear scope, low risk (affecting only mock API behavior), and helps contributors understand the testing infrastructure. Good learning opportunity for error handling patterns.
+
+**Issue #14: Dead code - unused utility functions**
+- **Label:** Good First Issue
+- **Reasoning:** Code cleanup task that requires finding unused exports and removing them. Low risk, clear scope, and introduces contributors to the codebase structure. Can use IDE tools to verify usage, making it accessible to newcomers.
+
+---
+
+### **Help Wanted** 🔵
+
+**Issue #2: Search functionality not implemented**
+- **Label:** Help Wanted
+- **Reasoning:** Significant feature requiring architectural decisions (global search strategy, data indexing, result ranking, routing). Needs understanding of multiple components and state management. Medium-to-high complexity but valuable contribution that maintainers want help with. Requires discussion about implementation approach.
+
+**Issue #3: Inconsistent optimistic update patterns across stores**
+- **Label:** Help Wanted
+- **Reasoning:** Architectural issue requiring understanding of state management patterns, error handling, and consistency across the application. Medium-to-high complexity involving multiple stores. Maintainers need help standardizing patterns, but contributors should understand the existing architecture and be prepared to discuss trade-offs.
+
+**Issue #7: Theme setting saved but not applied**
+- **Label:** Help Wanted
+- **Reasoning:** Moderate complexity requiring understanding of React context/providers, CSS variable management, and localStorage persistence. Affects global application state. While not extremely complex, it requires familiarity with theming approaches and may need discussion on implementation strategy (CSS variables, styled-components, class-based, etc.).
+
+**Issue #9: Form validation functions exist but are not used**
+- **Label:** Help Wanted
+- **Reasoning:** Requires integrating validation across multiple forms, understanding form state management, and handling validation error display. Moderate complexity with potential for breaking existing forms. Needs coordination across multiple components and may require discussion on validation UX patterns.
+
+**Issue #11: Notification system is not connected to any events**
+- **Label:** Help Wanted
+- **Reasoning:** Feature integration requiring understanding of application events, state management, and notification patterns. Needs decisions about which events trigger notifications, notification content/formatting, and timing. Moderate complexity with cross-cutting concerns throughout the application.
+
+**Issue #12: Duplicate data fetching across pages**
+- **Label:** Help Wanted
+- **Reasoning:** Architectural refactoring requiring significant codebase knowledge. Needs decisions about data caching strategy, context vs. custom hooks, and performance implications. High complexity affecting multiple pages. Definitely requires discussion and maintainer input on the preferred approach.
+
+**Issue #15: CommentList and ActivityFeed components not integrated**
+- **Label:** Help Wanted
+- **Reasoning:** Feature integration requiring UI/UX decisions about where and how these components should appear. Needs understanding of the data flow, API integration, and possibly routing changes. Moderate complexity with design considerations that benefit from community discussion.
+
+---
+
+### **Neither Label** ⚪
+
+**Issue #4: Mock API returns direct references instead of clones**
+- **Label:** Neither (internal cleanup)
+- **Reasoning:** This is a technical debt/consistency issue that's important but not particularly welcoming for external contributors. It requires understanding subtle JavaScript reference semantics and the mock API architecture. Better suited for maintainers or experienced contributors already familiar with the codebase. Low external collaboration value.
+
+**Issue #5: Unused showProject prop in TaskCard component**
+- **Label:** Neither (needs decision first)
+- **Reasoning:** This is a decision-making issue first ("implement or remove?"), not a task ready for contribution. Maintainers should first decide the direction before labeling for contributors. Once decided, it could become a Good First Issue if the decision is to remove the prop.
+
+**Issue #8: Activity metadata type is too loose**
+- **Label:** Neither (requires domain expertise)
+- **Reasoning:** TypeScript architecture decision requiring deep understanding of all activity types in the system. This is complex type design work that maintainers should handle or delegate to experienced TypeScript contributors already familiar with the codebase. Not suitable for first-time contributors or general help wanted.
+
+---
+
+## Summary
+
+- **Good First Issue (5):** #1, #6, #10, #13, #14
+- **Help Wanted (7):** #2, #3, #7, #9, #11, #12, #15
+- **No Label (3):** #4, #5, #8
+
+The Good First Issues are intentionally scoped with clear requirements, existing patterns to follow, and low risk. The Help Wanted issues represent valuable features and improvements that benefit from community contributions but require more discussion, architectural understanding, or coordination with maintainers.
