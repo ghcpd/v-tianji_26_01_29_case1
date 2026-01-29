@@ -1,0 +1,15 @@
+Prompt
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md with descriptions of existing issues.
+
+Review these issues and decide which ones should be labeled as:
+- Good First Issue
+- Help Wanted
+
+Use the following guidelines:
+
+- Good First Issue: intentionally scoped for new contributors, low risk, clear requirements, and minimal project context required.
+- Help Wanted: maintainers explicitly intend to invite help from the community. These issues may vary in complexity and often require discussion or familiarity with the codebase.
+
+For each issue, explain your decision from a maintainer’s perspective, focusing on collaboration intent, scope, risk, and required project context.
